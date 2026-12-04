@@ -1,0 +1,13 @@
+{
+  "name": "cstarai-website",
+  "private": true,
+  "description": "cstarai.org: static site. Only the 3D hero is bundled; everything else is plain files.",
+  "scripts": {
+    "build": "esbuild src/hero3d.js --bundle --minify --format=esm --target=es2020 --outfile=assets/hero3d.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
