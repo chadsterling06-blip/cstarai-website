@@ -9,6 +9,12 @@
 > until Chad's own photos arrive. Work comes right after the hero. Where this note conflicts with v1
 > below, v2 wins. Chad OK'd showing Weaver Electric as a named live client (2026-12-04, 11:33 AM CT). Julian La Barre, CFI is named on the flight-school card as a SAMPLE site, not a client: Chad is still doing outreach with him (11:43 AM CT). Chad OK'd naming Chrissy's LaFrance Candle Co. too (11:36 AM CT). At 11:38 AM CT Chad confirmed she's a client, so the card is tagged Live client. There's no public LaFrance site to link to yet. Everything else in v1 (honest copy, empty proof slot, no fake social proof) still holds.
 
+> **v2.1 (Chad, 2026-12-04 noon):** the scroll effects on the photos were "super weird", so they're gone: no parallax
+> slide/zoom, no speed-up on the photo strip, no tilt on strip photos. Added a page-wide backdrop: the hero's small floating
+> shapes only (no star) on a fixed canvas behind all content (z-index -1). It fades in to 55% opacity with a 0.8px blur
+> once the hero leaves, drifts at parallax speed with scroll, and wraps forever. Cream bands cover it by design.
+> Reduced motion gets one static frame.
+
 ## v1 (original lock, kept for reference)
 
 Status: LOCK v1, written 2026-12-04 by Claude Code from Anhelo's brief (shared channel, Dec 4 11:02 AM CT).

@@ -220,3 +220,118 @@ export function mountHero(canvas, opts = {}) {
   canvas.classList.add('is-live');
   return { renderer };
 }
+
+// ---------------------------------------------------------------------------
+// Page backdrop: the hero's small floating shapes (no star) drifting behind the
+// whole page. One fixed full-screen canvas; the camera travels with scroll, so
+// shapes slide past at a slower, parallax speed and wrap around forever.
+// It only renders once the hero is mostly scrolled away, so the two scenes
+// never run at the same time.
+export function mountBackdrop(canvas, opts = {}) {
+  const reduced = !!opts.reduced;
+  let renderer;
+  try {
+    renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+  } catch (e) { return null; }
+  const small = window.innerWidth < 720;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75));
+  renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  renderer.outputColorSpace = SRGBColorSpace;
+
+  const scene = new Scene();
+  const pmrem = new PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.set(0, 0, 14);
+
+  scene.add(new AmbientLight(0xffffff, 0.3));
+  const key = new DirectionalLight(0xfff0e0, 1.5); key.position.set(3, 5, 6); scene.add(key);
+  const rim = new PointLight(0xff8fb8, 30, 18, 2); rim.position.set(-5, 2, 2); scene.add(rim);
+  const fill = new PointLight(0x7fd1ff, 18, 18, 2); fill.position.set(5, -2, 3); scene.add(fill);
+
+  const mat = (hex, extra = {}) => new MeshPhysicalMaterial({ color: new Color(hex), roughness: 0.32, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.15, envMapIntensity: 0.45, ...extra });
+  const makers = [
+    () => new SphereGeometry(0.4, 40, 40),
+    () => new TorusGeometry(0.36, 0.14, 24, 64),
+    () => new TorusKnotGeometry(0.26, 0.09, 120, 16),
+    () => new IcosahedronGeometry(0.36, 0),
+    () => new CapsuleGeometry(0.16, 0.42, 8, 20),
+    () => new ConeGeometry(0.28, 0.6, 32),
+    () => new OctahedronGeometry(0.32, 0),
+    () => new BoxGeometry(0.42, 0.42, 0.42)
+  ];
+  const colors = [PAL.coral, PAL.peach, PAL.lilac, PAL.sky, PAL.sun, PAL.mint, PAL.pink, PAL.cream];
+
+  // Shapes live in a vertical band SPAN units tall that repeats as you scroll.
+  const SPAN = 26;
+  const count = small ? 9 : 16;
+  const items = [];
+  for (let i = 0; i < count; i++) {
+    const g = makers[i % makers.length]();
+    const m = mat(colors[(i * 3) % colors.length], i % 5 === 0 ? { metalness: 0.5, roughness: 0.2 } : {});
+    const mesh = new Mesh(g, m);
+    // keep shapes toward the edges so the middle column (where text sits) stays clear
+    const side = i % 2 === 0 ? -1 : 1;
+    const x = side * (small ? 1.6 + Math.random() * 1.4 : 3.2 + Math.random() * 3.2);
+    const y = (i / count) * SPAN - SPAN / 2 + (Math.random() - 0.5) * 1.2;
+    const z = -2.5 - Math.random() * 4.5;
+    const s = 0.65 + Math.random() * 0.5;
+    mesh.scale.setScalar(s);
+    scene.add(mesh);
+    items.push({ mesh, x, y, z, speed: 0.45 + (z + 7) * 0.1, phase: Math.random() * 6.28, spin: new Vector3(Math.random() - 0.5, Math.random() - 0.5, 0).multiplyScalar(0.6) });
+  }
+
+  const mouse = new Vector2(), target = new Vector2();
+  window.addEventListener('pointermove', (e) => {
+    target.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+  }, { passive: true });
+
+  const resize = () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  let raf = 0, t0 = performance.now(), fade = 0;
+  const wrap = (v) => ((v % SPAN) + SPAN * 1.5) % SPAN - SPAN / 2;
+
+  function frame(t) {
+    const time = (t - t0) / 1000;
+    mouse.lerp(target, 0.05);
+    const vh = window.innerHeight || 1;
+    const sy = window.scrollY / vh;            // scroll in screen heights
+    // fade the layer in as the hero leaves
+    const want = MathUtils.clamp((sy - 0.45) / 0.4, 0, 1) * 0.55;
+    fade += (want - fade) * 0.08;
+    canvas.style.opacity = fade.toFixed(3);
+    items.forEach((it) => {
+      const y = wrap(it.y + sy * 4.2 * it.speed);
+      it.mesh.position.set(it.x + mouse.x * 0.3 * it.speed, y + Math.sin(time * 0.7 + it.phase) * 0.15, it.z);
+      it.mesh.rotation.x += it.spin.x * 0.01;
+      it.mesh.rotation.y += it.spin.y * 0.01;
+    });
+    camera.position.x = mouse.x * 0.25;
+    camera.position.y = mouse.y * 0.15;
+    renderer.render(scene, camera);
+  }
+  function tick(t) {
+    raf = requestAnimationFrame(tick);
+    if (document.hidden) return;
+    // the hero scene owns the first screen; skip work while it's in view
+    if (window.scrollY < window.innerHeight * 0.4 && fade < 0.01) { canvas.style.opacity = '0'; return; }
+    frame(t);
+  }
+  if (reduced) {
+    // static: one frame, shown at full strength, redrawn only on resize
+    fade = 0.55; canvas.style.opacity = '0.55';
+    const once = () => { items.forEach((it) => it.mesh.position.set(it.x, it.y, it.z)); renderer.render(scene, camera); };
+    once(); window.addEventListener('resize', once);
+  } else {
+    raf = requestAnimationFrame(tick);
+  }
+  return { renderer };
+}

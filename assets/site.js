@@ -57,19 +57,6 @@
     if (line) gsap.to(line, { scaleX: 1, duration: 1.1, ease: 'power2.inOut', scrollTrigger: { trigger: '.days__track', start: 'top 80%', once: true } });
     gsap.from('.days__steps li', { opacity: 0, y: 16, duration: 0.5, stagger: 0.12, ease: 'power2.out', scrollTrigger: { trigger: '.days__track', start: 'top 80%', once: true } });
 
-    // parallax photos
-    gsap.utils.toArray('.pain__photo img, .btw__c img, .contact__bg img').forEach(function (img) {
-      gsap.fromTo(img, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
-
-    // marquee speeds up with scroll velocity
-    if (row) {
-      window.ScrollTrigger.create({ trigger: '.people', start: 'top bottom', end: 'bottom top', onUpdate: function (s) {
-        var v = Math.min(4, 1 + Math.abs(s.getVelocity()) / 800);
-        row.style.animationDuration = (60 / v) + 's';
-      } });
-    }
-
     // word-by-word light-up
     var big = document.querySelector('[data-split]');
     if (big) {

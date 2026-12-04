@@ -20,6 +20,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas class="bg3d" id="bgGL" aria-hidden="true"></canvas>
 
 <div class="loader" aria-hidden="true">
   <svg viewBox="0 0 32 32"><path class="loader__star" d="M16 3l3.1 8.8h9.4l-7.6 5.5 2.9 8.9L16 20.7l-7.8 5.5 2.9-8.9-7.6-5.5h9.4z"/></svg>
@@ -351,7 +352,10 @@
 <script src="assets/site.js" defer></script>
 <script type="module">
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  import('./assets/hero3d.js').then(m => m.mountHero(document.getElementById('heroGL'), { reduced })).catch(() => {});
+  import('./assets/hero3d.js').then(m => {
+    m.mountHero(document.getElementById('heroGL'), { reduced });
+    m.mountBackdrop(document.getElementById('bgGL'), { reduced });
+  }).catch(() => {});
 </script>
 </body>
 </html>
