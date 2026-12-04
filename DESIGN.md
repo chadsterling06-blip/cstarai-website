@@ -169,3 +169,8 @@ DNS change without Chad's tap. See MIGRATION.md.
 > Anhelo's trades-first line is in the contact area and the FAQ. The jeweler concept card uses the chain demo still and stays unnamed.
 > Meta adds canonical, an absolute og:image (1200×630 Weaver site shot) and a twitter card. Not used: weaver-21 (the panel beside the plug isn't
 > Weaver's), the salon panels (salon isn't a client), and the candle stand-in (not Chrissy's).
+
+> **v2.3 (same afternoon, Anhelo's 11:47 + 11:52 entries):** Chad said "it doesn't need that much Kevin stuff, it's my portfolio."
+> The 5-photo field strip became a compact Weaver case study (problem → what we built → where it stands, results after day 21) with 3 photos:
+> barn lighting, Kevin on the generator inlet, and the labeled panel. The founder block is now in Chad's voice (electrician at Weaver by day, per Anhelo) and still needs his photo.
+> "Chad replies within one business day" sits by contact. The hero chip reads "Trades first · Baldwin County, AL". The stock strip went from 7 photos to 4.

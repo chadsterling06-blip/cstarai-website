@@ -384,3 +384,15 @@ main,.ftr{position:relative}
 .faq__list summary::after{content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-family:var(--mono);color:var(--forge);font-size:22px;transition:transform .2s}
 .faq__list details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .faq__list details p{color:var(--muted);padding:0 4px 24px;max-width:40em}
+/* v2.3: Weaver as a compact case study */
+.field__wrap{display:grid;gap:48px}
+@media(min-width:1000px){.field__wrap{grid-template-columns:5fr 7fr;gap:72px;align-items:center}}
+.field__grid{margin-top:0}
+@media(min-width:900px){.field__grid{grid-template-columns:1fr 1fr;grid-auto-rows:240px}.field__f--wide{grid-column:1/-1;grid-row:auto}}
+.case{margin-top:32px;display:grid;gap:0}
+.case div{padding:18px 0;border-top:1px solid var(--line)}
+.case div:last-child{border-bottom:1px solid var(--line)}
+.case dt{color:var(--forge);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.case dd{margin:0;color:var(--muted)}
+.case a{color:var(--text)}
+.contact__reply{margin-top:28px;font-weight:600;font-size:18px}
