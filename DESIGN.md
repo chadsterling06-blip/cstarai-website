@@ -7,7 +7,7 @@
 > lilac #B69CFF, sky #7FD1FF, sun #FFC94D and mint #7FE0C2. The base moves from charcoal to warm night
 > plum #1A1422, and the paper band to cream #FFF1E2. Generic Unsplash stock photos stand in for real ones
 > until Chad's own photos arrive. Work comes right after the hero. Where this note conflicts with v1
-> below, v2 wins. Everything else in v1 (honest copy, empty proof slot, no fake social proof) still holds.
+> below, v2 wins. Chad OK'd showing Weaver Electric as a named live client (2026-12-04, 11:33 AM CT). Everything else in v1 (honest copy, empty proof slot, no fake social proof) still holds.
 
 ## v1 (original lock, kept for reference)
 
