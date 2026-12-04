@@ -396,3 +396,12 @@ main,.ftr{position:relative}
 .case dd{margin:0;color:var(--muted)}
 .case a{color:var(--text)}
 .contact__reply{margin-top:28px;font-weight:600;font-size:18px}
+/* v2.4: simplify + Julian card contrast */
+:root{--pad:clamp(72px,9vw,128px)}
+.founder{padding-top:0}
+.art-sky{background:linear-gradient(180deg,#5FC4FF 0%,#A9E2FF 48%,#FFE1C2 80%,#FFB38A 100%)}
+.art-sky::before{content:"";position:absolute;right:38px;top:30px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#FFF6D6 0 45%,rgba(255,201,77,.0) 72%)}
+.art-sky .plane{left:28px;top:44px;font-size:48px;color:#fff;text-shadow:0 3px 10px rgba(26,20,34,.35)}
+.card:hover .art-sky .plane{transform:translate(190px,36px) rotate(12deg)}
+.art-sky .runway{background:repeating-linear-gradient(90deg,transparent 0 46%,rgba(255,255,255,.9) 46% 54%,transparent 54% 100%) center/20px 100%,#3A2F48}
+.tag--sample{color:var(--sky);font-weight:500}

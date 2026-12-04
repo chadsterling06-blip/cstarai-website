@@ -174,3 +174,8 @@ DNS change without Chad's tap. See MIGRATION.md.
 > The 5-photo field strip became a compact Weaver case study (problem → what we built → where it stands, results after day 21) with 3 photos:
 > barn lighting, Kevin on the generator inlet, and the labeled panel. The founder block is now in Chad's voice (electrician at Weaver by day, per Anhelo) and still needs his photo.
 > "Chad replies within one business day" sits by contact. The hero chip reads "Trades first · Baldwin County, AL". The stock strip went from 7 photos to 4.
+
+> **v2.4 (Chad, same day): "rival theirs and simplify, it's very long."** Cut the stock people strip, the problem section, Build/Teach/Win,
+> and the empty proof slot (the case study now carries "results after day 21"). New order: hero → work → Weaver case study → founder →
+> how a sprint works (no stock photos) → price → deploy board → FAQ (4) → contact. Section padding is tighter. Desktop went from 12,914px to 8,444px.
+> Julian's card is recolored to a daytime sky with a visible white plane and sun, and the sample tag is now sky blue so it reads on dark.
