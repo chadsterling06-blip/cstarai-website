@@ -161,3 +161,11 @@ and **one job type** (three per trade). The board wires itself up in four nodes:
 These shots become the reference after Chad's verdict. 4. GSAP + Lenis ✔. 5. Phone-real checks.
 6. One signature moment + cursor layer. 7. Delivered as "ready for your verdict." No deploy and no
 DNS change without Chad's tap. See MIGRATION.md.
+
+> **v2.2 (2026-12-04 afternoon, cross-reference pass):** after comparing against agency and freelancer portfolio patterns:
+> Weaver's card shows a real screenshot of his live site. A new "From the field" section shows 5 real Weaver job photos
+> (shown with Kevin's OK through Anhelo). Captions describe only what is Weaver's work. There's a "Want one like these?" call CTA after the work.
+> A founder section ("One owner. One phone number.") has a placeholder until Chad sends a photo. A 6-question FAQ answers from settled offer facts only.
+> Anhelo's trades-first line is in the contact area and the FAQ. The jeweler concept card uses the chain demo still and stays unnamed.
+> Meta adds canonical, an absolute og:image (1200×630 Weaver site shot) and a twitter card. Not used: weaver-21 (the panel beside the plug isn't
+> Weaver's), the salon panels (salon isn't a client), and the candle stand-in (not Chrissy's).

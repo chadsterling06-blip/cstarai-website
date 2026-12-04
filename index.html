@@ -5,17 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CSTAR AI | We Build. We Teach. You Win.</title>
 <meta name="description" content="CSTAR builds websites and call-getting systems for local trade shops and small businesses in Baldwin County, Alabama. Interactive sites, tracked calls, and a written day-21 readout.">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#1A1422">
+<link rel="canonical" href="https://cstarai.org/">
 <meta property="og:title" content="CSTAR AI | We Build. We Teach. You Win.">
 <meta property="og:description" content="Websites people remember, and a phone that rings with your own calls. Baldwin County, AL.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/electrician-work.jpg">
+<meta property="og:url" content="https://cstarai.org/">
+<meta property="og:image" content="https://cstarai.org/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"CSTAR AI","url":"https://cstarai.org","email":"chad@cstarai.org","telephone":"+1-251-272-0883","areaServed":"Baldwin County, Alabama","slogan":"We Build. We Teach. You Win."}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"CSTAR AI","url":"https://cstarai.org","email":"chad@cstarai.org","telephone":"+1-251-272-0883","areaServed":"Baldwin County, Alabama","image":"https://cstarai.org/assets/img/og.jpg","founder":{"@type":"Person","name":"Chad"},"slogan":"We Build. We Teach. You Win."}
 </script>
 </head>
 <body>
@@ -37,6 +42,7 @@
       <a href="#work">Work</a>
       <a href="#deploy">What we deploy</a>
       <a href="#price">Price</a>
+      <a href="#faq">FAQ</a>
       <a href="#board">Play</a>
     </nav>
     <a class="btn btn--call" href="tel:+12512720883" data-magnet><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><span class="btn__long">(251) 272-0883</span><span class="btn__short">Call</span></a>
@@ -72,8 +78,8 @@
     <p class="work__lede" data-rise>Every site gets one moment people talk about: a panel you flip on, a candle you light, a shop you walk into. Here's what's live and what's on the bench.</p>
     <div class="work__grid">
       <a class="card card--live tilt" data-tilt href="https://kevinweaverelectric.com" target="_blank" rel="noopener">
-        <div class="card__art art-panel" aria-hidden="true">
-          <div class="brk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="card__art card__shot">
+          <img src="assets/img/work-weaver-site.jpg" alt="Screenshot of the Weaver Electric homepage: Power done right the first time, with a call button" loading="lazy" width="1440" height="900">
         </div>
         <div class="card__body">
           <span class="tag tag--live mono"><span class="dot"></span>Live client site</span>
@@ -99,11 +105,13 @@
         </div>
       </div>
       <div class="card tilt" data-tilt>
-        <div class="card__art art-ring" aria-hidden="true"><div class="ring3d"><div class="ring3d__band"></div><div class="ring3d__gem"></div></div></div>
+        <div class="card__art card__shot card__shot--dark">
+          <img src="assets/img/work-chain-concept.jpg" alt="Still from a jeweler concept build: a gold Cuban link chain on a black display bust" loading="lazy" width="700" height="1400">
+        </div>
         <div class="card__body">
           <span class="tag mono">Concept · Jeweler</span>
           <h3>Spin the piece</h3>
-          <p>Drag to turn a ring in 3D, switch the metal, and zoom in on the stone.</p>
+          <p>Drag to turn the piece in 3D, switch the metal, and zoom in close. Built as a sample for a jewelry shop.</p>
         </div>
       </div>
       <div class="card tilt" data-tilt>
@@ -122,6 +130,26 @@
           <p>The tool we built to make these sites. Owners can click any text or photo on their site to change it, then publish in seconds.</p>
         </div>
       </div>
+    </div>
+    <div class="work__cta" data-rise>
+      <p>Want one like these for your shop?</p>
+      <a class="btn btn--pri" href="tel:+12512720883" data-magnet>Call Chad · (251) 272-0883</a>
+    </div>
+  </div>
+</section>
+
+<!-- FIELD: real client photos -->
+<section class="field" id="field">
+  <div class="wrap">
+    <p class="eyebrow" data-rise>From the field</p>
+    <h2 class="h2" data-rise>The real crew behind the live site.</h2>
+    <p class="field__lede" data-rise>These are Weaver Electric's own job photos, shown with Kevin's OK. No stock, no staging.</p>
+    <div class="field__grid">
+      <figure class="field__f field__f--wide" data-rise><img src="assets/img/weaver-barn-lighting.jpg" alt="High-bay LED lights installed across the ceiling of a large steel pole barn" loading="lazy" width="1200" height="900"><figcaption class="mono">High-bay lighting, pole barn</figcaption></figure>
+      <figure class="field__f" data-rise><img src="assets/img/weaver-kevin-inlet.jpg" alt="Kevin Weaver drilling into a brick wall beside an open service panel while a crew member watches" loading="lazy" width="820" height="1093"><figcaption class="mono">Kevin installing a generator inlet</figcaption></figure>
+      <figure class="field__f" data-rise><img src="assets/img/weaver-crew-panel.jpg" alt="Two Weaver Electric crew members wiring a new panel on a framed wall" loading="lazy" width="820" height="1093"><figcaption class="mono">Crew on a new panel install</figcaption></figure>
+      <figure class="field__f" data-rise><img src="assets/img/weaver-panel-testing.jpg" alt="Crew member testing a panel with a clamp meter" loading="lazy" width="820" height="1093"><figcaption class="mono">Testing the panel</figcaption></figure>
+      <figure class="field__f" data-rise><img src="assets/img/weaver-panel-labeled.jpg" alt="Finished breaker panel with every circuit hand-labeled" loading="lazy" width="820" height="1093"><figcaption class="mono">Finished and labeled</figcaption></figure>
     </div>
   </div>
 </section>
@@ -222,7 +250,7 @@
       <p class="eyebrow">The price</p>
       <h2 class="h2">The whole price, up front.</h2>
       <p>For trade shops: one fee for 21 days, with no free pilot and no long contract. At the end we sit down with the readout, and you decide if it earned another month.</p>
-      <p class="price__other">Need a site like the ones above for a different kind of business? Call, and Chad will tell you straight what it costs.</p>
+      <p class="price__other">Not a trade shop? Call, and Chad will tell you straight what a site like the ones above would cost.</p>
     </div>
     <div class="ticket tilt" data-tilt aria-label="Sprint price breakdown">
       <div class="ticket__hd mono"><span>Job ticket</span><span>Cold-start sprint</span></div>
@@ -316,6 +344,37 @@
   </div>
 </section>
 
+<!-- FOUNDER -->
+<section class="founder" id="about">
+  <div class="wrap founder__wrap">
+    <div class="founder__mark tilt" data-tilt aria-hidden="true"><span>C</span><small class="mono">Photo of Chad goes here</small></div>
+    <div data-rise>
+      <p class="eyebrow">Who you're dealing with</p>
+      <h2 class="h2">One owner. One phone number.</h2>
+      <p class="founder__p">CSTAR is Chad's shop, based in Baldwin County. Chad sells every sprint, sets it up, and sits down with you for the day-21 readout himself. The sites are built with AI tools under his direction, which is how a small shop ships work like this.</p>
+      <p class="founder__p">There's no sales team and no account manager. When you call the number on this page, Chad picks up or calls you back.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap faq__wrap">
+    <div data-rise>
+      <p class="eyebrow">Straight answers</p>
+      <h2 class="h2">Questions owners ask first.</h2>
+    </div>
+    <div class="faq__list">
+      <details data-rise><summary>Is there a contract?</summary><p>No. You pay $497 for the 21-day sprint. After the day-21 readout you decide whether to keep going at $299 a month. If it didn't earn it, you stop.</p></details>
+      <details data-rise><summary>What does the $497 cover?</summary><p>The site, the tracked phone line, and the ad flight on Meta and Google, all set up and pointed at the one job you want more of, plus the readout at day 21.</p></details>
+      <details data-rise><summary>Who gets the ad money?</summary><p>The platforms do. You pay Meta and Google directly, $150 each for the month. It never passes through us.</p></details>
+      <details data-rise><summary>Do you sell my leads to anyone else?</summary><p>No. The calls come to your phone and nobody else is sold the same call. There are no per-lead fees.</p></details>
+      <details data-rise><summary>What's in the day-21 readout?</summary><p>Every tracked call: the date, where it came from, the job, and whether it booked. One caveat we always say out loud: people who dial your own number directly aren't tracked.</p></details>
+      <details data-rise><summary>I'm not a trade shop. Can you still build for me?</summary><p>We started with HVAC, plumbing and electrical shops, and the work travels. Call and Chad will tell you straight what it would cost.</p></details>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="contact__bg" aria-hidden="true"><img src="assets/img/handshake.jpg" alt="" loading="lazy"></div>
@@ -325,7 +384,7 @@
       <a class="contact__big" href="tel:+12512720883" data-magnet><span class="mono">Call</span>(251) 272-0883</a>
       <a class="contact__big" href="mailto:chad@cstarai.org" data-magnet><span class="mono">Email</span>chad@cstarai.org</a>
     </div>
-    <p class="contact__area mono">Serving local businesses across Baldwin County, Alabama</p>
+    <p class="contact__area mono">Started with HVAC, plumbing and electrical shops in Baldwin County, AL. The work travels.</p>
   </div>
 </section>
 </main>
@@ -336,7 +395,7 @@
     <span class="mono">We Build. We Teach. You Win.</span>
     <span class="mono">© 2026 CSTAR AI</span>
   </div>
-  <p class="wrap ftr__credit mono">Photos are stock images from Unsplash, used to show the kind of businesses we build for. The people pictured are not CSTAR clients. Cards marked concept or sample are sample builds, not finished client work.</p>
+  <p class="wrap ftr__credit mono">Photos in "From the field" are Weaver Electric's own job photos, used with permission. All other photos of people are stock images from Unsplash, used to show the kind of businesses we build for; the people pictured are not CSTAR clients. Cards marked concept or sample are sample builds, not finished client work.</p>
 </footer>
 
 <nav class="callbar" aria-label="Quick contact">
